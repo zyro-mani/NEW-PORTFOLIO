@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, ::before, ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  html, body, #root {
+    background-color: #0C0C0C;
+    color: #D7E2EA;
+    font-family: 'Kanit', sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    touch-action: pan-y;
+  }
+}
+
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Premium Continuous GPU Marquee Animations */
+@keyframes marquee-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 32s linear infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .animate-marquee-left:hover,
+  .animate-marquee-right:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes hero-particle-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 0px), var(--travel-y, -200px), 0);
+    opacity: 0;
+  }
+}
+
+.hero-particle {
+  animation: hero-particle-float var(--particle-duration, 20s) linear var(--particle-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.hero-particle-paused {
+  animation-play-state: paused;
+}
+
+/* Respect system accessibility settings and avoid unnecessary motion work. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .hero-particle,
+  .loader-grain,
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.noise-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+}
+
+.loader-grain {
+  position: absolute;
+  inset: -50%;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.028) 0 0.7px, transparent 1px),
+    radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.024) 0 0.8px, transparent 1.1px),
+    radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.02) 0 1px, transparent 1.2px);
+  background-size: 160px 160px, 210px 210px, 260px 260px;
+  opacity: 0.38;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: noise-play 1.6s steps(8) infinite;
+  will-change: transform;
+}
+
+/* Ensure Spline canvas receives all pointer / mouse hover events */
+.spline-canvas,
+.spline-canvas canvas {
+  pointer-events: auto !important;
+  touch-action: auto !important;
+}
